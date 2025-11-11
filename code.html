@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Discover Podcasts - Music Player</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#6d13ec",
+              "background-light": "#f7f6f8",
+              "background-dark": "#181022",
+              "surface-dark": "#332348",
+              "text-muted-dark": "#a992c9"
+            },
+            fontFamily: {
+              "display": ["Spline Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col w-full max-w-[1280px] flex-1">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-white/10 dark:border-surface-dark px-6 py-3">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-white">
+<div class="text-primary size-6">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Podcaster</h2>
+</div>
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-white/70 hover:text-white transition-colors text-sm font-medium leading-normal" href="#">Home</a>
+<a class="text-white hover:text-white/80 transition-colors text-sm font-bold leading-normal" href="#">Browse</a>
+<a class="text-white/70 hover:text-white transition-colors text-sm font-medium leading-normal" href="#">Your Library</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end items-center gap-4 md:gap-6">
+<div class="hidden md:flex gap-2">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<span class="truncate">Upgrade</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 bg-surface-dark text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5 hover:bg-surface-dark/80 transition-colors">
+<span class="material-symbols-outlined text-white text-[20px]">notifications</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBu3ncPFsRPPqAmPy4OSezMo0zOKpQPeDwOjaF4qxX_5xcpCT6Cquha_ApBsvRmhVSzf0u6zu082z8U15kmmqCYxqk2xx5f_CA9VrbI_C9PLdIs3ejN6oYTv2mb0xi-sAZJQZrpJoRYsIfMrtUA_pgDYCIQjcmlyqYvQ5qkzINsdgEbNFWcNEFnD3f49NXnxf-qPEw35hxsVcNoTorPuAOmqrBlv9bjCLKczSUzcam-hmk4X4rvmj4pI_pubLn1lgAwk99ScTtF5IsV");'></div>
+</div>
+</header>
+<main class="flex-1 mt-8">
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between gap-3 p-4">
+<p class="text-white text-4xl font-black leading-tight tracking-[-0.033em] min-w-72">Discover Podcasts</p>
+</div>
+<!-- Search Bar -->
+<div class="px-4 py-3">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-full h-full">
+<div class="text-text-muted-dark flex border-none bg-surface-dark items-center justify-center pl-4 rounded-l-full border-r-0">
+<span class="material-symbols-outlined text-2xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-full text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-surface-dark focus:border-none h-full placeholder:text-text-muted-dark px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search for podcasts, episodes, or creators" value=""/>
+</div>
+</label>
+</div>
+<!-- Hero/Featured Carousel -->
+<div class="flex overflow-y-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden mt-4">
+<div class="flex items-stretch p-4 gap-4">
+<div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-80 md:min-w-96">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-xl flex flex-col" data-alt="Abstract gradient design for podcast banner" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDhXV12u9LThe36XDrpcQof7GDOmslD05rzZhB-5D5bLZQRMKIiFdBaQgTiN2fv2C5m-bC3fewQv04k4XbwSl8xCxrA2xoPIxnHofgZYAMrokd3Y4CCbKHrb18t6CXAL1Q5O5WLguLdBxd4ohFwmi5Y0KyuEXR9faLeNvn2w1iJtx1GrAQl5PStDtOVaNiTn2LMhN7SqcAiMXxxWKD19dxNSW4hUzqfhQJWEQ1DLbmCjINiEmdrrvOKdx33YcCM_vpjrbRx43I1gFzS");'></div>
+<div>
+<p class="text-white text-lg font-bold leading-normal">New &amp; Noteworthy</p>
+<p class="text-text-muted-dark text-sm font-normal leading-normal">The latest hit show everyone is talking about.</p>
+</div>
+</div>
+<div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-80 md:min-w-96">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-xl flex flex-col" data-alt="A person speaking into a microphone" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBvPq-BrExRU5OzL4C33LwjRYEO2Bgb2zWj6uJvlmXDkJaASmyRjjKoMQkX3DPhgPvK5izLxosmOlgm4T5uC_qEdlaUU2zxPjzmo_6hdKsuf5GUYJDhYjhOZ3nZKsU92TbLeJraUxypVbJLXHJ64qkPaXNxbh8prlAOmJRxLljuH80YAVIttz5Krxe6zcZ6ewjjMuiKDMUrUhnD1hpndwgSIHORvB40YY8DftRqddT400quKhvpon7QqCxi5wADE5XllyBoy22cDjwr");'></div>
+<div>
+<p class="text-white text-lg font-bold leading-normal">Featured Podcast</p>
+<p class="text-text-muted-dark text-sm font-normal leading-normal">A deep dive into modern technology.</p>
+</div>
+</div>
+<div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-80 md:min-w-96">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-xl flex flex-col" data-alt="Old radio on a wooden table" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAiOTMSp-G4tsFXyPXh5VTYYD6OhFlrxoxX2S7Qh_sKOyju78lEFTe_DbOYM9D_XPQmdqCX-HN65pv1BaJrxQ0gUOq1PDX_6jAZzI3WYHoq8HDtr43CqlFXRp_cllREmLNUHaPKZWWhapOFicT6xMUnLspHAb1ghNdTjSxGe_F051JuK6hYdwVknrGQgUWNmQp0xkruXUQLzAawjFvVoyLiBRseAduzKl0C9M88g12QjRDup1vTVsMGitL-VCFbycMsC75hV1AKM384");'></div>
+<div>
+<p class="text-white text-lg font-bold leading-normal">Editor's Pick</p>
+<p class="text-text-muted-dark text-sm font-normal leading-normal">A gripping true crime series.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Category Chips -->
+<div class="flex gap-3 p-3 overflow-x-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary pl-4 pr-4 cursor-pointer">
+<p class="text-white text-sm font-medium leading-normal">All</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-dark hover:bg-surface-dark/80 transition-colors pl-4 pr-4 cursor-pointer">
+<p class="text-white text-sm font-medium leading-normal">Comedy</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-dark hover:bg-surface-dark/80 transition-colors pl-4 pr-4 cursor-pointer">
+<p class="text-white text-sm font-medium leading-normal">Technology</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-dark hover:bg-surface-dark/80 transition-colors pl-4 pr-4 cursor-pointer">
+<p class="text-white text-sm font-medium leading-normal">True Crime</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-dark hover:bg-surface-dark/80 transition-colors pl-4 pr-4 cursor-pointer">
+<p class="text-white text-sm font-medium leading-normal">News</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-dark hover:bg-surface-dark/80 transition-colors pl-4 pr-4 cursor-pointer">
+<p class="text-white text-sm font-medium leading-normal">Business</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-dark hover:bg-surface-dark/80 transition-colors pl-4 pr-4 cursor-pointer">
+<p class="text-white text-sm font-medium leading-normal">Health &amp; Fitness</p>
+</div>
+</div>
+<!-- Content Shelf: Trending Episodes -->
+<div class="mt-8 px-4">
+<h3 class="text-2xl font-bold text-white mb-4">Trending Episodes</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+<!-- Podcast Card 1 -->
+<div class="flex flex-col gap-3 group">
+<div class="relative">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg" data-alt="Podcast cover art for 'The Daily'" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAE5Kgh4EprdfRn0jHgINq-EHf9demk-ymBD1zWpPGhE1DPKxZBPmR0qgvWx2o_OGWcQt4PZJbrY5xwkKrRcXBx_ldVIEMrextMgvhP--irBrjY6XLt7R6Zm5tzRZq-KExnqrwGGkTwXFNseNjldpaJM2QXPWpdUoiU0IcQhSk_t-nWhWw23cet81X2WIQT-PXCLKi1L_vaUPtoWXoPdeD4RI7ZWSGr12p30PPVfqZJ-1DCVxYXhETwp6PjU9WV_AAxM3rJwd0SMpNf");'></div>
+<button class="absolute bottom-2 right-2 flex items-center justify-center w-12 h-12 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform group-hover:translate-y-0 translate-y-2">
+<span class="material-symbols-outlined text-white text-3xl">play_arrow</span>
+</button>
+</div>
+<div>
+<p class="text-white text-base font-semibold leading-normal truncate">An Update on the Border</p>
+<p class="text-text-muted-dark text-sm font-normal leading-normal">The Daily</p>
+</div>
+</div>
+<!-- Podcast Card 2 -->
+<div class="flex flex-col gap-3 group">
+<div class="relative">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg" data-alt="Podcast cover art for 'How I Built This'" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAyWzDxKLPgfQ8zmqGWfWB0jnumbl_XxJ-n61AsnbEX4Z6Uls_whl5faFU594cqF2TPanDCfF3IWhkud1nFm5f-KVQ_9ZyswSfvXxyawKSuBVSjy_xzFjHCGFKzgLsLTMF58Gdl9m5NpDS7kTBDCZ82k_IGPWWByWg_27EsH_GEko6l5SYxxNE1ZRFTkmGF3L40ZWoeigAuZuiPNk4VkFp8VPszun5ElSwAl_IpASEQpBHC4yRh6UZ8zdcxqxDZpVxF14xPF-ODDUKm");'></div>
+<button class="absolute bottom-2 right-2 flex items-center justify-center w-12 h-12 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform group-hover:translate-y-0 translate-y-2">
+<span class="material-symbols-outlined text-white text-3xl">play_arrow</span>
+</button>
+</div>
+<div>
+<p class="text-white text-base font-semibold leading-normal truncate">Building a Tech Giant</p>
+<p class="text-text-muted-dark text-sm font-normal leading-normal">How I Built This</p>
+</div>
+</div>
+<!-- Podcast Card 3 -->
+<div class="flex flex-col gap-3 group">
+<div class="relative">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg" data-alt="Podcast cover art for 'Crime Junkie'" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAsYxohVtluFSJDJepNeKwQ9lieR7C_0rEHsfAxKzRO9ayKTyWrSSxdsi1OJy6nCin5Y-AGeUNIl3R2f3eCV95YZvyawoyXif574DIx07mLwdiJA2OjAP1ogjq6bfNwaJxQ8mhZULb5Ye7T3DS9cFlOkmMHEr74BqNVXeggv5rDtVFYmwQucXtU286c1GKMKsmuXKdO9RT93YEgirPXK2367Mh0cUudnTrAtD8eDbobdTswd5-0p0jXNQO8Rk2Miaw8x3eg4S4TpQIT");'></div>
+<button class="absolute bottom-2 right-2 flex items-center justify-center w-12 h-12 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform group-hover:translate-y-0 translate-y-2">
+<span class="material-symbols-outlined text-white text-3xl">play_arrow</span>
+</button>
+</div>
+<div>
+<p class="text-white text-base font-semibold leading-normal truncate">The Missing Witness</p>
+<p class="text-text-muted-dark text-sm font-normal leading-normal">Crime Junkie</p>
+</div>
+</div>
+<!-- Podcast Card 4 -->
+<div class="flex flex-col gap-3 group">
+<div class="relative">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg" data-alt="Podcast cover art for 'The Joe Rogan Experience'" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC0TZf14aoqdCSiAAQY7kvanT664V0eAkwYKqG8KkxgsTFuWqCwoGW8dTotNRe0B_a7SgXqG9ON5G5FSDZmkVLDSsHO_5SFEJc8Gz4AgbgNG4T31hJ9Jn9_VQ0IrpR5TM2KgJHGO-XTGzEcY5CN6mLWUbkk5_wYeyOtKLWPQT-GwvZwshEs90GHPMTrV1oPuYoDZ_Zw33CJ0tcCK2uEc9BGGPQcP5p9x127VCyxuN0hFFVvro1gh07esZcwn7GcsVnFaYrhxP6TKNBS");'></div>
+<button class="absolute bottom-2 right-2 flex items-center justify-center w-12 h-12 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform group-hover:translate-y-0 translate-y-2">
+<span class="material-symbols-outlined text-white text-3xl">play_arrow</span>
+</button>
+</div>
+<div>
+<p class="text-white text-base font-semibold leading-normal truncate">Exploring Consciousness</p>
+<p class="text-text-muted-dark text-sm font-normal leading-normal">The Joe Rogan Experience</p>
+</div>
+</div>
+<!-- Podcast Card 5 -->
+<div class="flex flex-col gap-3 group">
+<div class="relative">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg" data-alt="Podcast cover art for 'Planet Money'" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCa5uCCXULphimfof0ZD34M4azcIduVyCTov1FOhLfgrav_1lCGRgRG-X9djLUyhSClvRLHpL51MxXfNDzr8oQqP1t4_aMlIQzozUN6hep0p6R0BxT2tYaft7gsc-5i6TAkHAz18cSKAqq2lF4-TAnzZ0wHIg_LAFax3pH2Ie7pHlKfllusKajinddYKPrSMMUb-jY4WGoB0s5BjVDIolNwfa4JWE_noIfsH9HWnjjkT585MOQnYlZ9w4pPQKeMYwcDfkDjZquJ9NbY");'></div>
+<button class="absolute bottom-2 right-2 flex items-center justify-center w-12 h-12 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform group-hover:translate-y-0 translate-y-2">
+<span class="material-symbols-outlined text-white text-3xl">play_arrow</span>
+</button>
+</div>
+<div>
+<p class="text-white text-base font-semibold leading-normal truncate">The Future of AI</p>
+<p class="text-text-muted-dark text-sm font-normal leading-normal">Planet Money</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Content Shelf: Popular with Listeners Like You -->
+<div class="mt-12 px-4">
+<h3 class="text-2xl font-bold text-white mb-4">Popular with Listeners Like You</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+<!-- Podcast Card 1 -->
+<div class="flex flex-col gap-3 group">
+<div class="relative">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg" data-alt="Abstract podcast cover art" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB19kHR1lj857Sj7bTuczYc52nLTRo9lJLE_ubcka2APSQtZdfnva6uN4_tChHCYpsBmXc1nSwTIt_tZ4SedRgRzu4xykG-8ufzgyGPz7vJ58YEJQTyYqvnG1syOxugPK0qx5nQegevepqRWqTPEnLDrL2J44s7-nUPLolstUfGvgjMnpa5kstGsmfXJM_tCjbQj-j2Lpl3ltluA0SKsmkk8LoCN4U-Ikc3Icokx_n_uMFg6DrEZ3DlVafNnV8pSHnjF8Y0dknu_d2b");'></div>
+<button class="absolute bottom-2 right-2 flex items-center justify-center w-12 h-12 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform group-hover:translate-y-0 translate-y-2">
+<span class="material-symbols-outlined text-white text-3xl">play_arrow</span>
+</button>
+</div>
+<div>
+<p class="text-white text-base font-semibold leading-normal truncate">Hidden Brain</p>
+<p class="text-text-muted-dark text-sm font-normal leading-normal">NPR</p>
+</div>
+</div>
+<!-- Podcast Card 2 -->
+<div class="flex flex-col gap-3 group">
+<div class="relative">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg" data-alt="Abstract podcast cover art" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDMVGEPjK6UAfmgRluCZzF0OtrmDrrbiAB2f75M6Asy7OcGbQl9UceAhKYwRB5mg3jeO3IMKZ9-7H9b9hXqudn12MiOprjWu8MxsxBufbPMp3abpM40sbTG3MlF5u_f0-fRS604ImCWbseSkWkjl7nkRDcKCaIARnXw8jN-4xSO8jTqX1G56omCHzleCjw2fstf2BUwmmhSZwfqZ909KalZrRR5ePx8KC-aheVfjYhxJVjVIm3UrH2rUegJRczgW0lIRh0dAryWQMpB");'></div>
+<button class="absolute bottom-2 right-2 flex items-center justify-center w-12 h-12 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform group-hover:translate-y-0 translate-y-2">
+<span class="material-symbols-outlined text-white text-3xl">play_arrow</span>
+</button>
+</div>
+<div>
+<p class="text-white text-base font-semibold leading-normal truncate">Freakonomics Radio</p>
+<p class="text-text-muted-dark text-sm font-normal leading-normal">Stephen J. Dubner</p>
+</div>
+</div>
+<!-- Podcast Card 3 -->
+<div class="flex flex-col gap-3 group">
+<div class="relative">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg" data-alt="Abstract podcast cover art" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBH0Ef8urvMpG-TpqSvoJsl12XgsN5gMobnuBO7grRaLAZys85KZBfnPUXCCf6DcDO4XfOW24UvaH1doSsgv0Id_2xR6h7BFeZgQ0_AnIXyM69cAHWJ3t-YJ_ZvNuburXyxQPToQdyBH3-YyAk-o0XJ-TTgOKJ-E6_cX6guvl1Yp7D0ofrA7vpvvbVcdY0xN50564QC0sh-cjxMFliztWP4LRJDlS4LkZwlYO4-TCUkTDJIKsLWjloDhg2lNIXjCrM6eIh8nIbk2Gzl");'></div>
+<button class="absolute bottom-2 right-2 flex items-center justify-center w-12 h-12 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform group-hover:translate-y-0 translate-y-2">
+<span class="material-symbols-outlined text-white text-3xl">play_arrow</span>
+</button>
+</div>
+<div>
+<p class="text-white text-base font-semibold leading-normal truncate">Stuff You Should Know</p>
+<p class="text-text-muted-dark text-sm font-normal leading-normal">iHeartPodcasts</p>
+</div>
+</div>
+<!-- Podcast Card 4 -->
+<div class="flex flex-col gap-3 group">
+<div class="relative">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg" data-alt="Abstract podcast cover art" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBUvBz6zKq0lh1YCjs7ySs-HIIgjVBnhfLz9qEt9ZjTNk-_ucLAfMahs9dWi94NISxIp-sEz2b0cFwrF615fQoUsAfUZxywWP8XEJV6qUdmlnt0AS92-MfYUQzZIPqXvij0OUkaYTuq_iuzuMWhXrE6JCogdtyf0dYY1m1SlrFPauUxKM-8r7l_6stfKdA26ecrtp9uxcHGexoi3TUDPfOmyDnVtyLP2WPKZTV75AtWNOGUEN2B_WbF0rrSwKUvKj71W-8gbYyhceoM");'></div>
+<button class="absolute bottom-2 right-2 flex items-center justify-center w-12 h-12 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform group-hover:translate-y-0 translate-y-2">
+<span class="material-symbols-outlined text-white text-3xl">play_arrow</span>
+</button>
+</div>
+<div>
+<p class="text-white text-base font-semibold leading-normal truncate">Radiolab</p>
+<p class="text-text-muted-dark text-sm font-normal leading-normal">WNYC Studios</p>
+</div>
+</div>
+<!-- Podcast Card 5 -->
+<div class="flex flex-col gap-3 group">
+<div class="relative">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg" data-alt="Abstract podcast cover art" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDtqjJ502HfQZXFheih2IswA74Y8u8AAWwYSCDffNlmbk30sL6jYPP4I2A9gOuK7_5AyEWXHjvMtUayReJD-MscHRwJ8DJwy67gFMpH7zS5H4vGYQpcee0MVK8lDLJRfAUGEIm92m-JQRIwKexhOI1yisTMTR9EQaSTt5NRgYv4foZPZ6LIfxgNzA0nhxxBuP2jjjE7hKIR7qIE0riqxqZanPsZzdfNijmXzb_4bb4XTsXQc3CsWSeCa7ZrnBSOd0BkgNFJFVZUvmLV");'></div>
+<button class="absolute bottom-2 right-2 flex items-center justify-center w-12 h-12 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform group-hover:translate-y-0 translate-y-2">
+<span class="material-symbols-outlined text-white text-3xl">play_arrow</span>
+</button>
+</div>
+<div>
+<p class="text-white text-base font-semibold leading-normal truncate">Serial</p>
+<p class="text-text-muted-dark text-sm font-normal leading-normal">Serial Productions</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</div>
+</div>
+</body></html>
